@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Redpen</title>
+		<link rel="stylesheet" href="popup.css" type="text/css" />
+	</head>
+
+	<body>
+		<div class="container">
+			<header>
+				<h2>Redpen</h2>
+				<p>
+					After selecting categories to hide, refresh the page to
+					apply the filters.
+				</p>
+			</header>
+
+			<form id="categoryForm">
+				<input type="checkbox" id="chkPolitics" />
+				<label for="chkPolitics" class="pill politics">Politics</label>
+
+				<input type="checkbox" id="chkEntertainment" />
+				<label for="chkEntertainment" class="pill entertainment"
+					>Entertainment</label
+				>
+
+				<input type="checkbox" id="chkNews" />
+				<label for="chkNews" class="pill news">News</label>
+			</form>
+
+			<p id="backendError">
+				The extension won't work because the backend isn't available on
+				http://127.0.0.1:5937.<br />Click
+				<a href="https://www.example.com">here</a>
+				if you haven't set up the backend already.
+			</p>
+		</div>
+
+		<script src="popup.js"></script>
+	</body>
+</html>

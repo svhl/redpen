@@ -1,0 +1,20 @@
+{
+	"manifest_version": 3,
+	"name": "Redpen",
+	"version": "1.0",
+	"description": "Filter politics, entertainment, and news from Reddit using AI.",
+	"permissions": ["storage", "tabs"],
+	"host_permissions": ["http://127.0.0.1:5937/*"],
+	"action": {
+		"default_popup": "popup.html"
+	},
+	"background": {
+		"scripts": ["background.js"]
+	},
+	"content_scripts": [
+		{
+			"matches": ["*://*.reddit.com/*"],
+			"js": ["content.js"]
+		}
+	]
+}

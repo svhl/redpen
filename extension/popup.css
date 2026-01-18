@@ -1,0 +1,76 @@
+body {
+	margin: 0;
+	font-family: system-ui, sans-serif;
+	background-color: #0e1113;
+	color: #fff;
+}
+
+.container {
+	padding: 15px;
+	width: 340px;
+	box-sizing: border-box;
+}
+
+header h2 {
+	margin: -5px 0 10px 0;
+	font-size: 24px;
+	color: #fff;
+}
+
+header p {
+	margin: 0 0 16px 0;
+	font-size: 14px;
+	color: #b6c9d3;
+}
+
+#categoryForm {
+	display: flex;
+	gap: 8px;
+}
+
+#categoryForm input[type="checkbox"] {
+	display: none;
+}
+
+.pill {
+	padding: 6px 14px;
+	border-radius: 999px;
+	cursor: pointer;
+	font-size: 12px;
+	user-select: none;
+	transition:
+		background-color 0.2s,
+		color 0.2s;
+	/* Inactive text color and bg */
+	color: #8ba2ad;
+	background-color: #333d42;
+}
+
+#chkPolitics:checked + label.politics {
+	background-color: #d9534f;
+	color: #fff;
+}
+
+#chkEntertainment:checked + label.entertainment {
+	background-color: #f0ad4e;
+	color: #fff;
+}
+
+#chkNews:checked + label.news {
+	background-color: #5bc0de;
+	color: #fff;
+}
+
+#backendError {
+	color: #d93900;
+	font-size: 12px;
+	font-weight: bold;
+	display: none;
+	margin-bottom: -3px;
+}
+
+a,
+a:link,
+a:visited {
+	color: inherit;
+}
