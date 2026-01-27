@@ -1,15 +1,44 @@
-function getPostTitle(postElement) {
-	const faceplateContent = postElement.querySelector(
-		"faceplate-screen-reader-content",
+const SUBREDDIT_MAP = {
+	politics: ["politics", "LeopardsAteMyFace"],
+	entertainment: ["Fauxmoi", "nba", "formula1"],
+	other: [
+		"meirl",
+		"me_irl",
+		"anime_irl",
+		"animemes",
+		"sssdfg",
+		"Shark_Park",
+		"bald",
+	],
+};
+
+function getPostTitle(post) {
+	return (
+		post
+			.querySelector("faceplate-screen-reader-content")
+			?.textContent?.trim()
+			.toLowerCase() || ""
 	);
-	return faceplateContent?.textContent?.trim().toLowerCase() || "";
+}
+
+function getSubreddit(post) {
+	const link = post.querySelector("a[href^='/r/']");
+	if (!link) return "";
+	return link.textContent.replace("/r/", "").trim().toLowerCase();
+}
+
+function classifyBySubreddit(subreddit) {
+	for (const [cat, list] of Object.entries(SUBREDDIT_MAP)) {
+		if (list.includes(subreddit)) return cat;
+	}
+	return null;
 }
 
 async function classify(text) {
 	return new Promise((resolve) => {
-		chrome.runtime.sendMessage({ type: "PREDICT", text }, (response) => {
-			resolve(response?.category || "other");
-		});
+		chrome.runtime.sendMessage({ type: "PREDICT", text }, (r) =>
+			resolve(r?.category || "other"),
+		);
 	});
 }
 
@@ -20,16 +49,19 @@ async function processPosts() {
 		),
 	);
 
-	const posts = document.querySelectorAll("shreddit-post");
-
-	for (const post of posts) {
+	for (const post of document.querySelectorAll("shreddit-post")) {
 		if (post.dataset.aiDone) continue;
 		post.dataset.aiDone = "1";
 
 		const title = getPostTitle(post);
+		const subreddit = getSubreddit(post);
+
 		if (!title) continue;
 
-		const category = await classify(title);
+		let category = classifyBySubreddit(subreddit);
+
+		if (!category) category = await classify(title);
+
 		post.dataset.aiCategory = category;
 
 		applyFilter(post, prefs);
@@ -44,15 +76,12 @@ function applyFilter(post, prefs) {
 		return;
 	}
 
-	if (
+	const hide =
 		(cat === "politics" && prefs.politics) ||
 		(cat === "entertainment" && prefs.entertainment) ||
-		(cat === "news" && prefs.news)
-	) {
-		post.style.display = "none";
-	} else {
-		post.style.display = "";
-	}
+		(cat === "news" && prefs.news);
+
+	post.style.display = hide ? "none" : "";
 }
 
 function reapplyAllFilters() {
@@ -60,7 +89,7 @@ function reapplyAllFilters() {
 		const prefs = res.categoryPrefs || {};
 		document
 			.querySelectorAll("shreddit-post")
-			.forEach((post) => applyFilter(post, prefs));
+			.forEach((p) => applyFilter(p, prefs));
 	});
 }
 

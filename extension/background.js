@@ -1,5 +1,3 @@
-console.log("BACKGROUND WORKER LOADED");
-
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
 	if (msg.type === "PREDICT") {
 		fetch("http://127.0.0.1:5937/predict", {

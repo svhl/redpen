@@ -3,6 +3,7 @@
 	"name": "Redpen",
 	"version": "1.0",
 	"description": "Filter politics, entertainment, and news from Reddit using AI.",
+	"author": "svhl",
 	"permissions": ["storage", "tabs"],
 	"host_permissions": ["http://127.0.0.1:5937/*"],
 	"action": {
@@ -13,8 +14,16 @@
 	},
 	"content_scripts": [
 		{
-			"matches": ["*://*.reddit.com/*"],
+			"matches": [
+				"*://www.reddit.com/r/popular/*",
+				"*://www.reddit.com/*"
+			],
 			"js": ["content.js"]
 		}
-	]
+	],
+	"icons": {
+		"16": "icons/16.png",
+		"48": "icons/48.png",
+		"128": "icons/128.png"
+	}
 }
